@@ -12,6 +12,7 @@ import Promise from './components/Promise'
 import WorkGrid from './components/WorkGrid'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
+import ScrollProgress from './components/ScrollProgress'
 
 export default function App() {
   const [loaderDone, setLoaderDone] = useState(false)
@@ -43,6 +44,7 @@ export default function App() {
       reducedMotion={prefersReducedMotion ? 'always' : 'never'}
       transition={{ ease: [0.7, 0, 0.3, 1] }}
     >
+      <ScrollProgress />
       <CustomCursor />
       <Loader onComplete={() => setLoaderDone(true)} />
 

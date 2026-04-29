@@ -76,10 +76,13 @@ export default function Process() {
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8, delay: 0.75, ease: [0.7, 0, 0.3, 1] }}
       >
-        <a
+        <motion.a
           href="#contact"
-          className="group inline-flex items-center gap-3 bg-burnt text-white px-8 md:px-10 py-4 font-sans font-medium text-sm transition-opacity duration-300 hover:opacity-90"
+          className="group inline-flex items-center gap-3 bg-burnt text-white px-8 md:px-10 py-4 font-sans font-medium text-sm"
           style={{ letterSpacing: '0.12em', textTransform: 'uppercase' }}
+          whileHover={{ y: -3, boxShadow: '0 12px 32px rgba(176,73,37,0.35)' }}
+          whileTap={{ y: 0, boxShadow: '0 4px 12px rgba(176,73,37,0.2)' }}
+          transition={{ duration: 0.3, ease: [0.7, 0, 0.3, 1] }}
           data-cursor
         >
           Book a Project
@@ -92,7 +95,7 @@ export default function Process() {
           >
             →
           </motion.span>
-        </a>
+        </motion.a>
       </motion.div>
     </section>
   )

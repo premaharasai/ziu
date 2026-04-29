@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react'
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react'
 
 const rotatingWords = ['Look Real', 'Emotional', 'Look Human', 'Save Costs', 'Tell Stories']
 
@@ -32,6 +32,8 @@ export default function Hero({ visible }: HeroProps) {
   })
   const textY = useTransform(scrollYProgress, [0, 1], ['0px', '-80px'])
   const subtitleY = useTransform(scrollYProgress, [0, 1], ['0px', '-40px'])
+  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0])
+  const smoothScrollCueOpacity = useSpring(scrollCueOpacity, { stiffness: 80, damping: 20 })
 
   useEffect(() => {
     if (!visible) return
@@ -108,11 +110,12 @@ export default function Hero({ visible }: HeroProps) {
         </motion.p>
       </div>
 
-      {/* Animated scroll cue */}
+      {/* Animated scroll cue — fades out as you scroll */}
       <motion.div
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
         initial={{ opacity: 0 }}
         animate={{ opacity: visible ? 1 : 0 }}
+        style={{ opacity: smoothScrollCueOpacity }}
         transition={{ duration: 1.0, delay: 1.5 }}
         aria-hidden="true"
       >

@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    cursor: none;
+    scroll-behavior: smooth;
+  }
+
+  /* Touch / coarse-pointer devices: restore normal cursor */
+  @media (hover: none), (pointer: coarse) {
+    html { cursor: auto; }
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #231F20;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: #B04925;
+    color: #FFFFFF;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Restore cursor on interactive elements for touch devices */
+  @media (hover: none), (pointer: coarse) {
+    a, button, [role="button"] { cursor: pointer; }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #231F20;
+  }
+
+  .display-serif {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .hairline {
+    border: none;
+    border-top: 1px solid #231F20;
+  }
+}
+
+/* Respect prefers-reduced-motion: Framer Motion's MotionConfig handles
+   the JS animations; this covers any remaining CSS transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.3s !important;
+    scroll-behavior: auto !important;
+  }
+}

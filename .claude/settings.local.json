@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npx tailwindcss *)",
+      "Bash(ffmpeg -version)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(node *)",
+      "Bash(curl -s http://localhost:5173/src/index.css)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(brew install *)",
+      "Bash(ffmpeg -i \"/Users/prem-10641/Desktop/ziu/ziu-site/public/loader/ziu-loader.mov\" -c:v libx264 -preset fast -crf 22 -movflags +faststart -an \"/Users/prem-10641/Desktop/ziu/ziu-site/public/loader/ziu-loader.mp4\" -y)",
+      "WebSearch"
+    ]
+  }
+}
